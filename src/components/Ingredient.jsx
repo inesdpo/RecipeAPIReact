@@ -1,4 +1,4 @@
-function Ingredient({id, name, quantity,unit, expirationDate, category, onRemove }) {
+function Ingredient({id, name, quantity, unit, expirationDate, category, onRemove, onAddToList }) {
     return (
        <tr>
             <td>{quantity} {unit}</td>
@@ -7,11 +7,12 @@ function Ingredient({id, name, quantity,unit, expirationDate, category, onRemove
             <td>{expirationDate}</td>
             <td className="text-end">
                 <button
-                    className="btn btn-outline-danger btn-sm"
-                    onClick={() => onAdd }
-                    aria-label={``}
+                    className="btn btn-outline-success btn-sm"
+                    onClick={() => onAddToList({ name, unit, category })}
+                    aria-label={`Add ${name} to shopping list`}
+                    title="Add to shopping list"
                 >
-                    <i class="bi bi-bag-plus"></i>
+                    <i className="bi bi-bag-plus"></i>
                 </button>
             </td>
             <td className="text-end">

@@ -3,6 +3,7 @@ import Ingredient from "./Ingredient";
 import { useState, useMemo } from "react";
 import Filters from "./Filters";
 import { useSearchParams } from "react-router-dom";
+import { addToShoppingList } from "./ShoppingList";
 
 
 const searchFilters = [
@@ -35,6 +36,11 @@ function MyIngredients() {
         } catch (error) {
             console.error("Could not update pantry:", error);
         }
+    }
+
+    function handleAddToList(ingredient) {
+        const added = addToShoppingList(ingredient);
+        if (!added) alert(`${ingredient.name} is already on your shopping list`);
     }
 
     const filteredPantry = useMemo(
@@ -79,10 +85,11 @@ function MyIngredients() {
                                 <th>Category</th>
                                 <th>Expiration Date</th>
                                 <th></th>
+                                <th></th>
                             </tr>
                         </thead>
                         <tbody>
-                            {filteredPantry.lenght === 0 ? (
+                            {filteredPantry.length === 0 ? (
                                 <tr>
                                     <td colSpan={6} className="text-center text-muted" >
                                         {pantry.length === 0
@@ -96,6 +103,7 @@ function MyIngredients() {
                                         key={ingredient.id}
                                         {...ingredient || "—"}
                                         onRemove={removeIngredient}
+                                        onAddToList={handleAddToList}
                                     />
                                 ))
                             )}
