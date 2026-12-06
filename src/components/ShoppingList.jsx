@@ -57,7 +57,7 @@ function ShoppingList() {
     const clearChecked = () => update(items.filter(i => !i.checked));
 
     return (
-        <div className="card px-4 py-3">
+        <div className="card h-100 px-4 py-3">
             <div className="d-flex justify-content-between align-items-center mb-2">
                 <h3 className="card-title mb-0">Shopping List</h3>
                 <button
