@@ -92,9 +92,6 @@ function ShoppingList() {
                                         htmlFor={`shop-${item.id}`}
                                     >
                                         {item.name}
-                                        {item.unit && (
-                                            <span className="text-muted"> ({item.unit})</span>
-                                        )}
                                     </label>
                                 </div>
                                 <button
