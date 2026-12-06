@@ -1,21 +1,17 @@
 function Footer (){
     return (
-        <footer className="bg-dark text-light mt-auto">
-            <div className="container py-4">
-                <div className="row g-4 align-items-center my-4">
-                    <div className="col-3 col-md-4">
-                        <ul className="list-unstyled mb-0">
-                            <li className=""><p>Inês Oliveira</p></li>
-                            <li className=""><p>Tecnologias e Desenvolvimento Web</p></li>
-                        </ul>
+        <footer className="bg-dark text-light mt-5">
+            <div className="container my-4">
+                <div className="row g-4  align-items-center my-3">
+                    <div className="col-12 col-md-3">
+                        <p>Inês Oliveira</p>
+                        <p>Tecnologias e Desenvolvimento Web</p>   
                     </div>
-                    <div className="col-3 col-md-4">
-                        <ul className="list-unstyled mb-0">
-                            <li className=""><p>Mestrado de Comunicação e Tecnologias Web</p></li>
-                            <li className=""><p>Universidade de Aveiro</p></li>
-                        </ul>
+                    <div className="col-12 col-md-4">
+                        <p>Mestrado de Comunicação e Tecnologias Web</p>
+                        <p>Universidade de Aveiro</p>   
                     </div>
-                    <div className="col-3 col-md-4">
+                    <div className="col-12 col-md-3 ms-md-auto text-md-end">
                         <h6 className="text-uppercase small  mb-3">About</h6>
                         <p className=" small mb-0">
                             Recipes provided by{" "}
