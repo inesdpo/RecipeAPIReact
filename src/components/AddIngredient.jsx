@@ -27,6 +27,11 @@ function AddIngredient({ pantry, setPantry }){
             return;
         }
 
+        if (quantity !== "" && Number(quantity) <= 0) {
+            setMessage("Quantity must be greater than zero.");
+            return;
+        }
+
         const formattedExpiryDate = expiryDate
             ? expiryDate.split("-").reverse().join("/")
             : "";
@@ -135,8 +140,15 @@ function AddIngredient({ pantry, setPantry }){
                                     id="quantity"
                                     className="form-control"
                                     type="number"
+                                    min="0"
+                                    step="any"
                                     value={quantity}
-                                    onChange={(event) => setQuantity(event.target.value)}
+                                    onChange={(event) => {
+                                        const value = event.target.value;
+                                        if (value === "" || Number(value) >= 0) {
+                                            setQuantity(value);
+                                        }
+                                    }}
                                 />
                                 <select 
                                     className="form-select" 
